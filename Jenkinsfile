@@ -2,9 +2,10 @@ pipeline {
     agent any
 
     environment {
-        IMAGE   = 'YOUR_DOCKERHUB_USER/foodie'
+IMAGE    = 'your-real-dockerhub-username/foodie'
+EC2_HOST = 'your-real-ec2-public-ip'
         TAG     = "${env.BUILD_NUMBER}"
-        EC2_HOST = 'YOUR_EC2_PUBLIC_IP'
+     
         EC2_USER = 'ubuntu'
     }
 
