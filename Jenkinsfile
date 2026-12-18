@@ -2,11 +2,8 @@ pipeline {
     agent any
 
     environment {
-IMAGE    = 'your-real-dockerhub-username/foodie'
-EC2_HOST = 'your-real-ec2-public-ip'
+IMAGE    = 'mhdadhnan/foodie'
         TAG     = "${env.BUILD_NUMBER}"
-     
-        EC2_USER = 'ubuntu'
     }
 
     stages {
