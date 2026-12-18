@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Menu{% endblock %}
+{% block content %}
+<form class="row g-2 mb-4" method="get">
+  <div class="col-md-5"><input class="form-control" name="q" value="{{ q }}" placeholder="Search food or restaurant..."></div>
+  <div class="col-md-3">
+    <select class="form-select" name="category">
+      <option value="">All categories</option>
+      {% for c in categories %}<option value="{{ c.id }}" {% if selected_category == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-3">
+    <select class="form-select" name="restaurant">
+      <option value="">All restaurants</option>
+      {% for r in restaurants %}<option value="{{ r.id }}" {% if selected_restaurant == r.id|stringformat:"s" %}selected{% endif %}>{{ r.name }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-1 d-grid"><button class="btn btn-brand">Go</button></div>
+</form>
+
+<div class="row g-4">
+  {% for food in page %}
+  <div class="col-sm-6 col-lg-3">
+    <div class="card food-card h-100 shadow-sm">
+      <a href="{{ food.get_absolute_url }}">
+        {% if food.image %}<img src="{{ food.image.url }}" alt="{{ food.name }}">{% else %}<div class="food-placeholder">🍽️</div>{% endif %}
+      </a>
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title mb-1">{{ food.name }}</h5>
+        <small class="text-muted mb-2">{{ food.restaurant.name }}{% if food.category %} · {{ food.category.name }}{% endif %}</small>
+        <p class="price mt-auto mb-2">₹{{ food.price }}</p>
+        <form method="post" action="{% url 'cart:add' food.id %}">{% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button class="btn btn-brand btn-sm w-100">Add to cart</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-muted">No food items found.</p>
+  {% endfor %}
+</div>
+
+{% if page.has_other_pages %}
+<nav class="mt-4"><ul class="pagination justify-content-center">
+  {% if page.has_previous %}<li class="page-item"><a class="page-link" href="?{{ querystring }}&page={{ page.previous_page_number }}">Previous</a></li>{% endif %}
+  <li class="page-item disabled"><span class="page-link">Page {{ page.number }} of {{ page.paginator.num_pages }}</span></li>
+  {% if page.has_next %}<li class="page-item"><a class="page-link" href="?{{ querystring }}&page={{ page.next_page_number }}">Next</a></li>{% endif %}
+</ul></nav>
+{% endif %}
+{% endblock %}

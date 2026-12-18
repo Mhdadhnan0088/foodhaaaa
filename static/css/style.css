@@ -1,0 +1,12 @@
+body { background: #fafafa; }
+.navbar-brand { font-weight: 700; color: #e8590c !important; }
+.food-card img, .food-placeholder { height: 180px; object-fit: cover; width: 100%; }
+.food-placeholder { display: flex; align-items: center; justify-content: center; font-size: 3rem; background: #fff4e6; }
+.price { color: #e8590c; font-weight: 600; }
+.btn-brand { background: #e8590c; color: #fff; border: 0; }
+.btn-brand:hover { background: #d9480f; color: #fff; }
+.track { display: flex; justify-content: space-between; margin: 1.5rem 0; }
+.track .step { flex: 1; text-align: center; font-size: .85rem; color: #adb5bd; position: relative; }
+.track .step .dot { width: 22px; height: 22px; border-radius: 50%; background: #dee2e6; margin: 0 auto 6px; }
+.track .step.done { color: #2b8a3e; font-weight: 600; }
+.track .step.done .dot { background: #2b8a3e; }

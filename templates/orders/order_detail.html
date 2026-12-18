@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.pk }}{% endblock %}
+{% block content %}
+<h2>Order #{{ order.pk }}</h2>
+<p class="text-muted">Placed on {{ order.created_at|date:"d M Y, H:i" }}</p>
+
+{% if order.status == "cancelled" %}
+  <div class="alert alert-danger">This order was cancelled.</div>
+{% else %}
+  <div class="track">
+    {% for value, label in flow %}
+      <div class="step {% if forloop.counter0 <= order.step %}done{% endif %}"><div class="dot"></div>{{ label }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<div class="row g-4">
+  <div class="col-md-7">
+    <ul class="list-group">
+      {% for item in order.items.all %}<li class="list-group-item d-flex justify-content-between">{{ item.quantity }} × {{ item.name }} <span>₹{{ item.subtotal }}</span></li>{% endfor %}
+      <li class="list-group-item d-flex justify-content-between fw-bold">Total <span class="price">₹{{ order.total }}</span></li>
+    </ul>
+  </div>
+  <div class="col-md-5">
+    <h6>Deliver to</h6>
+    <p>{{ order.full_name }}<br>{{ order.phone }}<br>{{ order.address|linebreaksbr }}</p>
+    {% if order.can_cancel %}
+    <form method="post" action="{% url 'orders:cancel' order.pk %}">{% csrf_token %}
+      <button class="btn btn-outline-danger btn-sm">Cancel order</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
