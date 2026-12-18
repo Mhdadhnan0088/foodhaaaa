@@ -33,22 +33,7 @@ IMAGE    = 'mhdadhnan/foodie'
             }
         }
 
-        stage('Deploy to EC2') {
-            steps {
-                sshagent(['ec2-ssh-key']) {
-                    sh '''
-                        ssh -o StrictHostKeyChecking=no $EC2_USER@$EC2_HOST "
-                          cd ~/foodie &&
-                          git pull origin main &&
-                          export APP_IMAGE=$IMAGE:$TAG &&
-                          docker compose pull web &&
-                          docker compose up -d &&
-                          docker image prune -f
-                        "
-                    '''
-                }
-            }
-        }
+      
     }
 
     post {
